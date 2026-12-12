@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Проверка iMac 27 5K</title>
+<meta name="claude:search" content="Пошаговый тест подержанного iMac 27 дюймов 5K перед покупкой. Человек копирует команды в Терминал, запускает полноэкранные тесты экрана, нагрузку на видеокарту и тест динамиков, отмечает чек-лист и получает итог для фото. Алюминиево-серая страница с оранжевыми акцентами в духе измерительного прибора.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e9eaec;--ink:#111214;--card:#f7f7f8;--line:#c3c5ca;--mute:#565a61;--acc:#ff4f00;--code:#141517;--cink:#eceef0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141517;--ink:#ececee;--card:#1c1e21;--line:#34373c;--mute:#9da1a8;--acc:#ff6a2b;--code:#0a0b0c;--cink:#eceef0}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141517;--ink:#ececee;--card:#1c1e21;--line:#34373c;--mute:#9da1a8;--acc:#ff6a2b;--code:#0a0b0c;--cink:#eceef0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h2 i{font-style:normal;font-family:"Geist Mono",Menlo,monospace;color:var(--acc);margin-right:12px}
+p,li{max-width:70ch}p{margin:0 0 12px}
+button{font:inherit;font-size:16px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}
+section{border-top:1px solid var(--line);padding:36px 0}
+.mono{font-family:"Geist Mono",Menlo,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:40px 0 30px}
+.k{font:500 14px/1.3 "Geist Mono",Menlo,monospace;color:var(--mute);margin-bottom:14px}
+h1{font-size:clamp(34px,5.5vw,52px);max-width:15ch}
+.lead{font-size:18px;margin-top:16px}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:30px;border-top:3px solid var(--ink)}
+.scale a{display:block;color:var(--ink);text-decoration:none;padding:10px 6px 4px 10px;border-left:2px solid var(--ink);min-height:70px}
+.scale a:last-child{border-right:2px solid var(--ink)}
+.scale b{display:block;font:500 30px/1 "Geist Mono",Menlo,monospace}
+.scale span{font-size:14px;color:var(--mute)}
+.scale a:hover b,.scale a:focus-visible b{color:var(--acc)}
+@media (max-width:700px){.scale{grid-template-columns:repeat(4,minmax(0,1fr))}.scale a:nth-child(4){border-right:2px solid var(--ink)}.scale a:nth-child(n+5){border-top:2px solid var(--ink)}}
+</style>
+<header class="w">
+<div class="k">Mid 2015 · i5 3,3 ГГц · 24 ГБ · Radeon R9 M290</div>
+<h1>Проверка iMac 27″ 5K перед покупкой</h1>
+<p class="lead">Иди по шагам сверху вниз. После шагов 1, 3, 5 и 6 сфоткай экран телефоном и пришли фото в чат Claude, я всё разберу.</p>
+<nav class="scale">
+<a href="#s0"><b>0</b><span>Старт</span></a>
+<a href="#s1"><b>1</b><span>Отчёт</span></a>
+<a href="#s2"><b>2</b><span>Экран</span></a>
+<a href="#s3"><b>3</b><span>Нагрузка</span></a>
+<a href="#s4"><b>4</b><span>Звук</span></a>
+<a href="#s5"><b>5</b><span>Диагностика</span></a>
+<a href="#s6"><b>6</b><span>Итог</span></a>
+</nav>
+</header>
+
+<style>
+ul.pl{padding-left:20px;margin:0}ul.pl li{margin-bottom:10px}
+.cmd pre{background:var(--code);color:var(--cink);padding:16px;border-radius:10px;font:14px/1.5 "Geist Mono",Menlo,monospace;white-space:pre-wrap;word-break:break-all;margin:12px 0 14px}
+.exp{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);border-top:2px solid var(--ink);margin-top:20px;max-width:760px}
+.exp div{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+.exp div:nth-child(odd){color:var(--mute)}
+.exp div:nth-child(even){font-family:"Geist Mono",Menlo,monospace;font-size:15px}
+.cap{font-weight:500;margin-top:22px}
+.btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-gap:10px;margin:16px 0;max-width:960px}
+ul.bad{padding-left:20px}ul.bad li::marker{color:var(--acc)}
+.res{font-family:"Geist Mono",Menlo,monospace;font-size:15px;color:var(--acc);min-height:1em}
+ol.st{padding-left:22px}ol.st li{margin-bottom:12px}
+</style>
+
+<section class="w" id="s0">
+<h2><i>0</i>Перед стартом</h2>
+<ul class="pl">
+<li><b>Клавиатура.</b> На обычной USB-клавиатуре Win работает как ⌘ Cmd, Alt как ⌥ Option. Копировать: Win+C, вставить: Win+V.</li>
+<li><b>Блокировка.</b> Включи iMac и сразу держи Alt. Должны появиться иконки дисков. Если вместо них замок, поле пароля или PIN-код, Мак заблокирован: не покупать.</li>
+<li><b>Настройка.</b> В Ассистенте настройки пропусти вход в Apple ID и создай локального пользователя с простым паролем. Пароль понадобится в шаге 3.</li>
+</ul>
+</section>
+
+<section class="w" id="s1">
+<h2><i>1</i>Отчёт о железе</h2>
+<p>Открой Терминал: Cmd+Пробел, набери «Терминал» или «Terminal», Enter. Нажми кнопку ниже, вставь команду в Терминал (Cmd+V) и нажми Enter. Через 10–20 секунд появится отчёт, копия сохранится на рабочий стол.</p>
+<div class="cmd"><button class="go" data-copy="c1">Копировать команду</button><pre id="c1">clear; { echo "== MODEL =="; sysctl -n hw.model machdep.cpu.brand_string; echo "RAM: $(( $(sysctl -n hw.memsize) / 1073741824 )) GB"; ioreg -c IOPlatformExpertDevice -d 2 | awk -F'"' '/IOPlatformSerialNumber/{print "Serial: " $4}'; sw_vers; echo "== RAM SLOTS =="; system_profiler SPMemoryDataType | grep -E "BANK|GB|ГБ|MHz|МГц|DDR|OK"; echo "== GPU / DISPLAY =="; system_profiler SPDisplaysDataType | grep -iE "radeon|vram|2880"; echo "== DISKS =="; for d in $(diskutil list physical | grep -o '^/dev/disk[0-9]*'); do diskutil info $d | grep -E "Media Name|Disk Size|SMART|Solid State"; done; echo "== LOCKS =="; nvram -p 2&gt;/dev/null | grep -q fmm-mobileme-token-FMM &amp;&amp; echo "FindMy: ON - BAD" || echo "FindMy: off"; profiles status -type enrollment; echo "Panic logs: $(ls /Library/Logs/DiagnosticReports 2&gt;/dev/null | grep -ci panic)"; echo "== END =="; } 2&gt;&amp;1 | tee ~/Desktop/imac-report.txt</pre></div>
+<p>Потом нажми Cmd и «+» два-три раза, разверни окно на весь экран и сфоткай весь отчёт от MODEL до END. Если Терминал пишет «command not found», команда вставилась не целиком: скопируй ещё раз.</p>
+<div class="cap">Что должно быть в отчёте</div>
+<div class="exp">
+<div>Модель</div><div>iMac15,1</div>
+<div>Процессор</div><div>Core i5-4590 @ 3.30GHz</div>
+<div>Память</div><div>RAM: 24 GB, у каждого BANK статус OK</div>
+<div>Видеокарта</div><div>AMD Radeon R9 M290, VRAM 2 GB</div>
+<div>Экран</div><div>5120 x 2880 Retina</div>
+<div>Диск</div><div>SMART Status: Verified</div>
+<div>Find My</div><div>FindMy: off</div>
+<div>Корпоративная блокировка</div><div>Enrolled via DEP: No, MDM enrollment: No</div>
+<div>macOS</div><div>ProductVersion 11.x (Big Sur)</div>
+</div>
+</section>
+
+<section class="w" id="s2">
+<h2><i>2</i>Экран</h2>
+<p><b>Тест цветов.</b> 8 заливок на весь экран. Клик или стрелка → переключает цвет, Esc выходит. Смотри прямо и сбоку под углом: пыль под стеклом лучше всего видна на белом.</p>
+<p><b>Остаточное изображение.</b> Минуту на экране шахматка, потом серый фон. Если на сером проступают клетки, панель «запоминает» картинку, это известная беда 5K-экранов.</p>
+<div class="btns"><button class="go" id="bColors">Тест цветов</button><button id="bGhost">Остаточное изображение</button></div>
+<ul class="bad">
+<li>Точки, которые не меняют цвет вместе с фоном (битые пиксели)</li>
+<li>Жёлтые или тёмные пятна, особенно по краям</li>
+<li>Полосы, мерцание, засветы на чёрном</li>
+</ul>
+</section>
+
+<section class="w" id="s3">
+<h2><i>3</i>Нагрузка: процессор и видеокарта</h2>
+<p>Самый важный шаг: у этих iMac слабое место — перегрев видеокарты.</p>
+<ol class="st">
+<li>Скопируй команду, вставь в Терминал, Enter. Он попросит пароль пользователя: вводи, символы не отображаются, это нормально. Команда 5 минут грузит процессор и каждые 30 секунд пишет температуру и обороты вентилятора.</li>
+<li>Сразу переключись в Safari (Cmd+Tab) и запусти нагрузку на видеокарту. Пусть идёт 5 минут одновременно с командой.</li>
+<li>Через 5 минут нажми Esc, вернись в Терминал и сфоткай всё, что вывелось.</li>
+</ol>
+<div class="cmd"><button class="go" data-copy="c2">Копировать команду нагрузки</button><pre id="c2">clear; sudo firmwarepasswd -check; for i in 1 2 3 4; do yes &gt; /dev/null &amp; done; for n in {1..10}; do sleep 30; echo "-- $((n*30)) s --"; sudo powermetrics --samplers smc -n 1 -i 1000 | grep -iE "die temp|fan"; done; killall yes; pmset -g therm</pre></div>
+<div class="btns"><button class="go" id="bGpu1">Нагрузка на видеокарту</button><button id="bGpu2">Максимальная (в 5K)</button></div>
+<p class="res" id="gpuRes"></p>
+<div class="cap">Что смотреть</div>
+<div class="exp">
+<div>Пароль прошивки</div><div>Password Enabled: No</div>
+<div>Вентилятор</div><div>Fan: обороты растут под нагрузкой</div>
+<div>Температура</div><div>CPU die temperature: пришли фото, оценю</div>
+<div>Троттлинг</div><div>CPU_Speed_Limit ниже 100 = сбрасывал частоту от перегрева</div>
+</div>
+<p class="cap">Плохие признаки во время видеотеста</p>
+<ul class="bad">
+<li>Экран погас, замигал или пошёл полосами и квадратиками</li>
+<li>Всё зависло или Мак сам перезагрузился</li>
+<li>Внизу появилось сообщение о сбросе видеокарты</li>
+</ul>
+<p>Если прервёшь команду через Ctrl+C, выполни стоп-команду, иначе процессор так и останется под нагрузкой:</p>
+<div class="cmd"><button data-copy="c3">Копировать стоп-команду</button><pre id="c3">killall yes</pre></div>
+</section>
+
+<section class="w" id="s4">
+<h2><i>4</i>Звук</h2>
+<p>Поставь громкость примерно на 70% через значок звука в строке меню. Левый и правый каналы должны звучать отдельно. На свипе от низких к высоким не должно быть дребезга, треска и хрипа. Потом вставь наушники и повтори.</p>
+<div class="btns"><button data-ch="0">Левый</button><button data-ch="1">Правый</button><button data-ch="2">Оба</button><button class="go" id="bSweep">Свип 30 Гц → 15 кГц</button></div>
+<p class="res" id="sndMsg"></p>
+<p>Камеру и микрофон проверь в Photo Booth: Cmd+Пробел, «Photo Booth». Запиши короткое видео и послушай звук.</p>
+</section>
+
+<section class="w" id="s5">
+<h2><i>5</i>Диагностика Apple</h2>
+<p>Делай в самом конце, это перезагрузка. Меню  → «Перезагрузить», сразу зажми D и держи, пока не появится выбор языка или полоса прогресса. Проверка идёт 2–4 минуты.</p>
+<div class="exp">
+<div>Хорошо</div><div>«Проблем не обнаружено», ADP000</div>
+<div>Любой другой код</div><div>сфоткай и пришли</div>
+</div>
+<p style="margin-top:14px">Если Мак просто загрузился, повтори: зажимай D сразу после звука включения.</p>
+</section>
+
+<style>
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));grid-gap:8px;margin-top:16px}
+.ci{display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:center;text-align:left;border-color:var(--line)}
+.ci b{font:500 20px/1 "Geist Mono",Menlo,monospace;color:var(--mute)}
+.ci[data-s="1"] b{color:var(--ink)}
+.ci[data-s="2"]{border-color:var(--acc);color:var(--acc)}.ci[data-s="2"] b{color:var(--acc)}
+textarea{width:100%;max-width:960px;min-height:96px;font:16px/1.5 inherit;font-family:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:16px}
+#sum{background:var(--code);color:var(--cink);padding:24px;border-radius:14px;font-size:19px;line-height:1.45;margin-top:20px}
+#sum .big{font:500 clamp(24px,3vw,32px)/1.2 "Geist Mono",Menlo,monospace;margin-bottom:14px}
+#sum .bd{color:#ff6a2b}
+#sum p{margin:0 0 10px;max-width:none}
+#sum small{color:#a9adb4;font-size:15px}
+footer{padding:30px 0 60px;color:var(--mute);font-size:15px}
+</style>
+<section class="w" id="s6">
+<h2><i>6</i>Итог</h2>
+<p>Нажимай на пункт: один раз ✓ всё в порядке, второй раз ✗ проблема, третий снимает отметку. Чего нечем проверить, оставь пустым.</p>
+<div class="cl" id="cl"></div>
+<textarea id="notes" placeholder="Заметки: что заметил, что сказал продавец, торг"></textarea>
+<div class="btns"><button id="bReset">Сбросить отметки</button></div>
+<div id="sum"></div>
+<p style="margin-top:16px">Сфоткай этот тёмный блок и пришли в чат вместе с фото из шагов 1, 3 и 5.</p>
+</section>
+
+<footer class="w">Страница работает и без интернета. Отметки хранятся только в этом браузере.</footer>
+
+<style>
+#ov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99;background:#000;cursor:none}
+#ov[hidden]{display:none}
+#cv{position:absolute;top:0;left:0;width:100%;height:100%;display:none}
+#hud{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font:500 16px/1.4 Geist,-apple-system,Arial,sans-serif;padding:10px 18px;border-radius:999px;transition:opacity .6s;max-width:92%;text-align:center}
+#hud.off{opacity:0}
+</style>
+<div id="ov" hidden><canvas id="cv"></canvas><div id="hud"></div></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+
+function copyText(t,btn){
+  var old=btn.getAttribute('data-label')||btn.textContent;btn.setAttribute('data-label',old);
+  function done(ok){btn.textContent=ok?'Скопировано ✓':'Не вышло: выдели текст и Cmd+C';setTimeout(function(){btn.textContent=old},2500)}
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done(ok)}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fb)}else fb()}catch(e){fb()}
+}
+var cps=document.querySelectorAll('[data-copy]');
+for(var i=0;i<cps.length;i++){cps[i].addEventListener('click',function(e){var b=e.currentTarget;copyText($(b.getAttribute('data-copy')).textContent,b)})}
+
+var ov=$('ov'),hud=$('hud'),cv=$('cv'),mode=null,hudT=null,timer=null;
+function showHud(txt,stay){hud.textContent=txt;hud.className='';clearTimeout(hudT);if(!stay)hudT=setTimeout(function(){hud.className='off'},2800)}
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+function fsOn(){var r=ov.requestFullscreen||ov.webkitRequestFullscreen;if(r){try{var p=r.call(ov);if(p&&p.catch)p.catch(function(){})}catch(e){}}}
+function setBg(v){ov.style.background=v}
+function openOv(m){mode=m;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();ov.hidden=false;setBg('#000');cv.style.display='none';fsOn()}
+function closeOv(){if(!mode)return;mode=null;clearInterval(timer);timer=null;stopGpu();ov.hidden=true;hud.textContent='';
+  if(fsEl()){var x=document.exitFullscreen||document.webkitExitFullscreen;try{var p=x.call(document);if(p&&p.catch)p.catch(function(){})}catch(e){}}}
+function fsc(){if(!fsEl()&&mode)closeOv()}
+document.addEventListener('fullscreenchange',fsc);document.addEventListener('webkitfullscreenchange',fsc);
+
+var slides=[
+ ['#ffffff','Белый: тёмные точки, жёлтые пятна, пыль под стеклом'],
+ ['#000000','Чёрный: светящиеся точки, засветы по краям'],
+ ['#ff0000','Красный: точки другого цвета'],
+ ['#00ff00','Зелёный: точки другого цвета'],
+ ['#0000ff','Синий: точки другого цвета'],
+ ['#808080','Серый: пятна, полосы, неравномерность'],
+ ['#202020','Тёмно-серый: засветы и полосы'],
+ ['linear-gradient(90deg,#000,#fff)','Градиент: плавный, без ступенек']
+],si=0;
+function slide(){var s=slides[si];setBg(s[0]);showHud((si+1)+'/'+slides.length+' · '+s[1]+' · клик или → дальше, Esc выход')}
+function next(){si++;if(si>=slides.length)closeOv();else slide()}
+$('bColors').addEventListener('click',function(){openOv('colors');si=0;slide()});
+ov.addEventListener('click',function(){if(mode==='colors')next()});
+
+$('bGhost').addEventListener('click',function(){
+  openOv('ghost');var left=60;
+  ov.style.background='#fff';
+  ov.style.backgroundImage='linear-gradient(45deg,#000 25%,transparent 25%,transparent 75%,#000 75%),linear-gradient(45deg,#000 25%,transparent 25%,transparent 75%,#000 75%)';
+  ov.style.backgroundSize='160px 160px';ov.style.backgroundPosition='0 0,80px 80px';
+  showHud('Смотри на шахматку, осталось '+left+' с',true);
+  timer=setInterval(function(){left--;if(left>0){hud.textContent='Смотри на шахматку, осталось '+left+' с'}else{clearInterval(timer);timer=null;setBg('#808080');showHud('Если на сером проступают клетки, это остаточное изображение. Esc выход',true)}},1000);
+});
+
+document.addEventListener('keydown',function(e){
+  if(!mode)return;var k=e.key;
+  if(k==='Escape'||k==='Esc'){closeOv();return}
+  if(mode==='colors'){
+    if(k==='ArrowRight'||k===' '||k==='Enter'){e.preventDefault();next()}
+    else if(k==='ArrowLeft'){e.preventDefault();si=Math.max(0,si-1);slide()}
+  }
+});
+
+/* GPU stress */
+var gl=null,prog=null,raf=0,t0=0,frames=0,fps=0,lastF=0,fpsSum=0,fpsCnt=0,hi=false,gpuOn=false,lostAt=null,gpuResult='',uR,uT,uN;
+var FS=['precision highp float;uniform vec2 R;uniform float T;uniform float N;',
+'void main(){vec2 p=(gl_FragCoord.xy*2.0-R)/R.y*1.6;vec3 c=vec3(0.0);',
+'for(int i=0;i<400;i++){if(float(i)>=N)break;float f=float(i);',
+'p+=0.1*vec2(sin(p.y*1.7+T+f*0.07),cos(p.x*1.3-T*0.8+f*0.05));',
+'c+=0.5+0.5*cos(vec3(0.0,2.1,4.2)+length(p)*2.0-T+f*0.03);}',
+'c/=N;gl_FragColor=vec4(c*c*vec3(1.0,0.55,0.25)*1.7+vec3(0.02),1.0);}'].join('\n');
+function mmss(ms){var s=Math.floor(ms/1000);return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+function getGl(){if(gl)return gl;try{gl=cv.getContext('webgl',{antialias:false,powerPreference:'high-performance'})||cv.getContext('experimental-webgl')}catch(e){gl=null}return gl}
+function build(){
+  if(prog)return;
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'shader');return s}
+  var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');
+  gl.useProgram(p);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  uR=gl.getUniformLocation(p,'R');uT=gl.getUniformLocation(p,'T');uN=gl.getUniformLocation(p,'N');prog=p;
+}
+function size(){var s=hi?Math.min(window.devicePixelRatio||1,2):1;var w=cv.clientWidth||window.innerWidth,h=cv.clientHeight||window.innerHeight;cv.width=Math.round(w*s);cv.height=Math.round(h*s)}
+function hudText(){var el=performance.now()-t0;return 'Видеокарта · '+mmss(el)+' · '+fps+' FPS'+(el>=300000?' · 5 минут прошло, можно выходить (Esc)':' · держи 5 минут · Esc выход')}
+function frame(now){
+  if(!gpuOn)return;raf=requestAnimationFrame(frame);
+  gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(now-t0)/1000);gl.uniform1f(uN,hi?110:140);gl.drawArrays(gl.TRIANGLES,0,3);
+  frames++;if(now-lastF>=1000){fps=Math.round(frames*1000/(now-lastF));frames=0;lastF=now;fpsSum+=fps;fpsCnt++;if(lostAt===null)hud.textContent=hudText()}
+}
+function startGpu(max){
+  if(!getGl()){$('gpuRes').textContent='WebGL недоступен: открой страницу в Safari';return}
+  try{build()}catch(e){$('gpuRes').textContent='Не удалось запустить тест: '+e.message;return}
+  hi=max;openOv('gpu');cv.style.display='block';size();
+  gpuOn=true;lostAt=null;t0=performance.now();lastF=t0;frames=0;fps=0;fpsSum=0;fpsCnt=0;
+  showHud(hudText(),true);raf=requestAnimationFrame(frame);
+}
+function stopGpu(){
+  if(!gpuOn)return;gpuOn=false;cancelAnimationFrame(raf);cv.style.display='none';
+  var el=performance.now()-t0,avg=fpsCnt?Math.round(fpsSum/fpsCnt):0;
+  gpuResult=lostAt!==null?('сброс видеокарты на '+mmss(lostAt)+', тревожный знак'):('прогон '+mmss(el)+(hi?' в 5K':'')+', в среднем '+avg+' FPS, сбоев страница не заметила');
+  $('gpuRes').textContent='Последний прогон: '+gpuResult;renderSum();
+}
+cv.addEventListener('webglcontextlost',function(e){e.preventDefault();if(gpuOn&&lostAt===null){lostAt=performance.now()-t0;prog=null;showHud('Видеокарта сбросилась на '+mmss(lostAt)+'. Сфоткай экран. Esc выход',true)}},false);
+window.addEventListener('resize',function(){if(gpuOn)size()});
+$('bGpu1').addEventListener('click',function(){startGpu(false)});
+$('bGpu2').addEventListener('click',function(){startGpu(true)});
+
+/* Sound */
+var AC=window.AudioContext||window.webkitAudioContext,ac=null,osc=null;
+function tone(ch,sweep){
+  if(!AC){$('sndMsg').textContent='Звук в этом браузере не поддерживается';return}
+  try{
+    if(!ac)ac=new AC();if(ac.resume)ac.resume();
+    if(osc){try{osc.stop()}catch(e){}}
+    var o=ac.createOscillator(),g=ac.createGain(),m=ac.createChannelMerger(2);
+    o.type='sine';o.frequency.value=440;o.connect(g);
+    if(ch!==1)g.connect(m,0,0);if(ch!==0)g.connect(m,0,1);m.connect(ac.destination);
+    var t=ac.currentTime,d=sweep?10:2;
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.05);g.gain.setValueAtTime(0.35,t+d-0.15);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    if(sweep){o.frequency.setValueAtTime(30,t);o.frequency.exponentialRampToValueAtTime(15000,t+d)}
+    o.start(t);o.stop(t+d+0.05);osc=o;
+    $('sndMsg').textContent=sweep?'Свип 10 секунд: слушай дребезг на низких':(['Только левый','Только правый','Оба канала'][ch]);
+  }catch(e){$('sndMsg').textContent='Не удалось воспроизвести звук'}
+}
+var chb=document.querySelectorAll('[data-ch]');
+for(var j=0;j<chb.length;j++){chb[j].addEventListener('click',function(e){tone(+e.currentTarget.getAttribute('data-ch'),false)})}
+$('bSweep').addEventListener('click',function(){tone(2,true)});
+
+/* Checklist */
+var items=['Корпус без вмятин, стекло без сколов и трещин','Нет щели и следов клея между экраном и корпусом','При старте с Alt нет замка, пароля или PIN','Отчёт: iMac15,1, i5-4590, 24 GB, R9 M290','SMART Verified, FindMy off, MDM No','Нет битых пикселей, пятен и полос','Нет остаточного изображения','Видеотест 5 минут без сбоев','Вентилятор не воет, диск не щёлкает','Оба динамика без хрипа','Разъём наушников','Все 4 порта USB','Слот SD-карт','Thunderbolt','Ethernet','Wi-Fi подключается','Bluetooth включается','Камера и микрофон (Photo Booth)','Диагностика: ADP000','Кабель питания и коробка на месте'];
+var KEY='imac5k-check-v1',st=[],notes=$('notes');
+for(var q=0;q<items.length;q++)st.push(0);
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.st&&sv.st.length===items.length)st=sv.st;if(sv&&typeof sv.notes==='string')notes.value=sv.notes}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({st:st,notes:notes.value}))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var MARK=['—','✓','✗'];
+function renderCl(){$('cl').innerHTML=items.map(function(t,i){return '<button class="ci" data-i="'+i+'" data-s="'+st[i]+'"><b>'+MARK[st[i]]+'</b><span>'+esc(t)+'</span></button>'}).join('')}
+function renderSum(){
+  var ok=0,bad=[],no=[];
+  items.forEach(function(t,i){if(st[i]===1)ok++;else if(st[i]===2)bad.push(t);else no.push(t)});
+  var h='<div class="big">✓ '+ok+' ок · <span class="bd">✗ '+bad.length+'</span> · — '+no.length+'</div>';
+  h+='<p><b>Проблемы:</b> '+(bad.length?'<span class="bd">'+bad.map(esc).join('; ')+'</span>':'нет')+'</p>';
+  h+='<p><b>Видеотест:</b> '+(gpuResult?esc(gpuResult):'не запускался')+'</p>';
+  if(notes.value.trim())h+='<p><b>Заметки:</b> '+esc(notes.value.trim())+'</p>';
+  if(no.length)h+='<small>Не проверено: '+no.map(esc).join('; ')+'</small>';
+  $('sum').innerHTML=h;
+}
+$('cl').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.ci'):null;if(!b)return;var i=+b.getAttribute('data-i');st[i]=(st[i]+1)%3;b.setAttribute('data-s',st[i]);b.firstChild.textContent=MARK[st[i]];save();renderSum()});
+notes.addEventListener('input',function(){save();renderSum()});
+$('bReset').addEventListener('click',function(){for(var i=0;i<st.length;i++)st[i]=0;notes.value='';save();renderCl();renderSum()});
+renderCl();renderSum();
+})();
+</script>
+</body>
+</html>
